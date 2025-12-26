@@ -1,0 +1,37 @@
+/*
+ * Copyright (c) 2025 Bloxtor (http://bloxtor.com) and Joao Pinto (http://jplpinto.com)
+ * 
+ * Multi-licensed: BSD 3-Clause | Apache 2.0 | GNU LGPL v3 | HLNC License (http://bloxtor.com/LICENSE_HLNC.md)
+ * Choose one license that best fits your needs.
+ *
+ * Original SQL to Diagram Repo: https://github.com/a19836/sql-to-diagram/
+ * Original Bloxtor Repo: https://github.com/a19836/bloxtor
+ *
+ * YOU ARE NOT AUTHORIZED TO MODIFY OR REMOVE ANY PART OF THIS NOTICE!
+ */
+
+.menu  {height:30px; background:#e6e6e6 url(../../jquerytaskflowchart/lib/jqueryui/img/jquery-ui-1.11.4-smoothness-images/ui-bg_glass_75_e6e6e6_1x400.png) 50% 50% repeat-x !important; border:0 !important; border-bottom:1px solid #d3d3d3 !important; box-sizing:border-box !important; z-index: 9; position: absolute; top: 0; left:0; right:0;}
+.menu .dropdown {margin:0; padding:0;}
+.menu .dropdown li {background: none !important; font-weight: inherit !important; border-left:1px solid #d3d3d3 !important;}
+.menu .dropdown li a {font-size:inherit !important; white-space:nowrap;}
+.menu .dropdown li a:hover {color:inherit !important; text-decoration:none;}
+.menu .dropdown li ul {background: #eee !important;}
+.menu .dropdown li ul li {border-left:1px solid #d3d3d3 !important; border-right:1px solid #d3d3d3 !important;}
+.menu .dropdown li ul li:first-child {border-top:1px solid #d3d3d3 !important; border-top-right-radius:3px !important;}
+.menu .dropdown li ul li:last-child {border-bottom-left-radius:3px; border-bottom-right-radius:3px;}
+.menu .dropdown li ul li:hover {background: #4070FF !important; color:#fff !important;}
+.menu .dropdown li a input[type=checkbox] {display:none;}
+.menu .dropdown li a .icon {width:20px; height:20px;}
+
+.menu .dropdown li:hover > a > .icon,
+  .menu .dropdown li > a:hover > .icon  {
+	color:inherit;
+}
+.menu .dropdown li:hover > a > .icon::before,
+  .menu .dropdown li > a:hover > .icon::before  {
+	color:inherit;
+}
+.menu .dropdown li:hover > a > .icon::after,
+  .menu .dropdown li > a:hover > .icon::after  {
+	color:black;
+}

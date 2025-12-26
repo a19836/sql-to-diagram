@@ -1,0 +1,77 @@
+.taskflowchartdiagram .icon,
+.selected_task_properties .icon,
+.selected_connection_properties .icon {
+	margin: auto 3px;
+}
+
+.taskflowchartdiagram .icon::before,
+.selected_task_properties .icon::before,
+.selected_connection_properties .icon::before {
+	vertical-align: middle;
+	font-size: 14px;
+}
+
+.taskflowchartdiagram .icon::after,
+.selected_task_properties .icon::after,
+.selected_connection_properties .icon::after {
+	font-size: 14px;
+}
+
+.taskflowchartdiagram .icon.add::before,
+.selected_task_properties .icon.add::before,
+.selected_connection_properties .icon.add::before {
+	vertical-align: text-top;
+	font-size: 16px;
+	margin-left: 1px;
+}
+
+.taskflowchartdiagram .icon.textarea::before,
+.selected_task_properties .icon.textarea::before,
+.selected_connection_properties .icon.textarea::before {
+	content: "\f074";
+}
+
+.taskflowchartdiagram .end_point {
+	opacity: 0;
+}
+
+.taskflowchartdiagram .task:hover:before,
+.taskflowchartdiagram .task .task_info {
+	display: none !important;
+}
+
+.taskflowchartdiagram .task:hover:after {
+	bottom: -25px !important;
+	left: -5px !important;
+	background: none !important;
+	display: none !important;
+}
+
+.taskflowchartdiagram .task:hover .short_actions {
+	padding: 10px;
+	top: -30px;
+	right: -5px;
+}
+
+.selected_task_properties>.popup_close,
+.selected_connection_properties>.popup_close {
+	opacity: .1;
+}
+
+.selected_task_properties>.popup_close:hover,
+.selected_connection_properties>.popup_close:hover {
+	opacity: 1;
+}
+
+.selected_task_properties .properties_task_id,
+.selected_connection_properties .properties_connection_id {
+	display: none !important;
+}
+
+.taskflowchart.fixed_properties .selected_task_properties .properties_task_id,
+.taskflowchart.fixed_properties .selected_connection_properties .properties_task_id,
+.taskflowchart.fixed_side_properties .selected_task_properties .properties_task_id,
+.taskflowchart.fixed_side_properties .selected_connection_properties .properties_task_id {
+	width: auto;
+}
+

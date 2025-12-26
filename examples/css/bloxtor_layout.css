@@ -1,0 +1,521 @@
+/*
+ * Copyright (c) 2025 Bloxtor (http://bloxtor.com) and Joao Pinto (http://jplpinto.com)
+ * 
+ * Multi-licensed: BSD 3-Clause | Apache 2.0 | GNU LGPL v3 | HLNC License (http://bloxtor.com/LICENSE_HLNC.md)
+ * Choose one license that best fits your needs.
+ *
+ * Original SQL to Diagram Repo: https://github.com/a19836/sql-to-diagram/
+ * Original Bloxtor Repo: https://github.com/a19836/bloxtor
+ *
+ * YOU ARE NOT AUTHORIZED TO MODIFY OR REMOVE ANY PART OF THIS NOTICE!
+ */
+
+/* WORKFLOW */
+.taskflowchart > .tasks_flow {
+	background-color:#fff;
+	border:0 !important;
+}
+
+/* WORKFLOW - ICONS */
+body .taskflowchart .task .short_actions {
+	right:-50px;
+}
+body .taskflowchart .task.logic_task .short_actions {
+	top:-18px;
+	right:-35px;
+}
+body .taskflowchart .task .short_actions .move_action,
+  body .taskflowchart .task .short_actions .context_menu_action,
+  body .taskflowchart .task.task_table .short_actions .add_attribute_action {
+	width:auto;
+	height:auto;
+	background:none !important;
+	font-size:8pt;
+}
+body .taskflowchart .task .short_actions .move_action:hover,
+  body .taskflowchart .task .short_actions .context_menu_action:hover,
+  body .taskflowchart .task.task_table .short_actions .add_attribute_action:hover,
+  body .taskflowchart .task.task_table .table_attrs .table_attr td.button .icon:hover {
+	color:var(--icon-after-hover-color);
+}
+body .taskflowchart .task .short_actions .context_menu_action {
+	font-size:10pt;
+}
+body .taskflowchart .task.task_table .short_actions .add_attribute_action {
+	margin-right:10px;
+	font-size:9pt;
+}
+.taskflowchart .task .short_actions .move_action::before,
+  .taskflowchart .task .short_actions .context_menu_action::before,
+  .taskflowchart .task.task_table .short_actions .add_attribute_action::before {
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+}
+.taskflowchart .task .short_actions .move_action::before {
+	content:"\f047";
+}
+.taskflowchart .task .short_actions .context_menu_action::before {
+	content:"\f141";
+}
+.taskflowchart .task.task_table .short_actions .add_attribute_action::before {
+	content:"\f0fe";
+}
+
+body .task_context_menu, 
+  body .task_context_menu ul, 
+  body .connection_context_menu, 
+  body .connection_context_menu ul {
+	padding-top:10px;
+	padding-bottom:10px;
+	background:var(--main-context-menu-bg) !important;
+	border:1px solid var(--main-context-menu-border) !important;
+	border-radius:4px !important;
+	box-shadow:none !important;
+	font-size:10pt;
+}
+body .task_context_menu li, 
+  body .connection_context_menu li {
+	background:var(--main-context-menu-bg) !important;
+	color:var(--main-context-menu-color) !important;
+}
+body .task_context_menu li:hover, 
+  body .connection_context_menu li:hover {
+	background:var(--main-context-menu-hover-bg) !important;
+	color:var(--main-context-menu-hover-color) !important;
+}
+body .task_context_menu li.delete::before, 
+  body .connection_context_menu li.delete::before {
+	content:"";
+	height:10px;
+	display:block;
+	background:var(--main-context-menu-bg);
+}
+body .task_context_menu li.delete, 
+  body .connection_context_menu li.delete {
+	margin-top:10px;
+}
+body .task_context_menu li a, 
+  body .connection_context_menu li a {
+	padding-left:15px !important;
+	padding-right:15px !important;
+	color:inherit;
+}
+body .task_context_menu .set_label a {
+	background:none !important;
+}
+body .task_context_menu .set_label a::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	content:"\f5b7";
+	margin-right:12px;
+	font-size:14px;
+}
+body .task_context_menu .properties a {
+	background:none !important;
+}
+body .task_context_menu .properties a::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	content:"\f044";
+	margin-right:12px;
+	font-size:14px;
+}
+body .task_context_menu .start_task a,
+  body .task_context_menu .start_task a:hover {
+	background:unset;
+}
+body .task_context_menu .start_task.is_start_task a {
+	background:none !important;
+}
+body .task_context_menu .start_task:not(.is_start_task) a {
+	padding-left:42px !important;
+}
+body .task_context_menu .start_task.is_start_task a::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	content:"\f00c";
+	margin-right:12px;
+	font-size:14px;
+}
+body .task_context_menu .show_code a {
+	background:none !important;
+}
+body .task_context_menu .show_code a::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	content:"\f121";
+	margin-right:12px;
+	font-size:14px;
+}
+body .task_context_menu .delete a {
+	background:none !important;
+}
+body .task_context_menu .delete a::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	content:"\f1f8";
+	margin-right:12px;
+	font-size:14px;
+}
+
+body .connection_context_menu .set_label a {
+	background:none !important;
+}
+body .connection_context_menu .set_label a::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	content:"\f5b7";
+	margin-right:12px;
+	font-size:14px;
+}
+body .connection_context_menu .properties a {
+	background:none !important;
+}
+body .connection_context_menu .properties a::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	content:"\f044";
+	margin-right:12px;
+	font-size:14px;
+}
+body .connection_context_menu .connector_types a, 
+  body .connection_context_menu .overlay_types a {
+	background:none !important;
+}
+body .connection_context_menu .connector_types > a::before, 
+  body .connection_context_menu .overlay_types > a::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	content:"\f55b";
+	margin-right:12px;
+	font-size:14px;
+}
+body .connection_context_menu .connector_types li.selected_connector a, 
+  body .connection_context_menu .overlay_types li.selected_overlay a {
+	background:none !important;
+}
+body .connection_context_menu .connector_types li.selected_connector a::before, 
+  body .connection_context_menu .overlay_types li.selected_overlay a::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	content:"\f00c";
+	margin-right:10px;
+	font-size:14px;
+}
+body .connection_context_menu .connector_types li:not(.selected_connector) a, 
+  body .connection_context_menu .overlay_types li:not(.selected_overlay) a {
+	padding-left:40px !important;
+}
+body .connection_context_menu .connector_types a .right_arrow,
+  body .connection_context_menu .overlay_types a .right_arrow {
+	background:none;
+	top:7px;
+}
+body .connection_context_menu .connector_types a .right_arrow::before,
+  body .connection_context_menu .overlay_types a .right_arrow::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	content:"\f0da";
+}
+body .connection_context_menu .delete a {
+	background:none !important;
+}
+body .connection_context_menu .delete a::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	content:"\f1f8";
+	margin-right:12px;
+	font-size:14px;
+
+}
+body .connection_add_new_task_panel .generic_buttons {
+	bottom:15px;
+}
+
+.taskflowchart:not(.fixed_properties):not(.fixed_side_properties) .selected_task_properties > .popup_close, 
+  .taskflowchart:not(.fixed_properties):not(.fixed_side_properties) .selected_connection_properties > .popup_close {
+	top:10px !important;
+}
+.taskflowchart.fixed_properties > .selected_task_properties > .popup_close,
+  .taskflowchart.fixed_properties > .selected_connection_properties > .popup_close,
+  .taskflowchart.fixed_side_properties > .selected_task_properties > .popup_close,
+  .taskflowchart.fixed_side_properties > .selected_connection_properties > .popup_close {
+	color:var(--main-template-color);
+	top:12px !important;
+}
+.taskflowchart > .selected_task_properties > .popup_close:hover,
+  .taskflowchart > .selected_connection_properties > .popup_close:hover {
+	color:var(--icon-hover-color);
+}
+.taskflowchart:not(.fixed_properties):not(.fixed_side_properties) > .selected_task_properties > .popup_close,
+  .taskflowchart:not(.fixed_properties):not(.fixed_side_properties) > .selected_connection_properties > .popup_close {
+	opacity:1;
+}
+.taskflowchart:not(.fixed_properties):not(.fixed_side_properties):not(.auto_save_disabled) > .selected_task_properties > .popup_close::before,
+  .taskflowchart:not(.fixed_properties):not(.fixed_side_properties):not(.auto_save_disabled) > .selected_connection_properties > .popup_close::before,
+  .taskflowchart.with_top_bar_menu.fixed_properties:not(.auto_save_disabled) > .selected_task_properties > .popup_close::before, 
+  .taskflowchart.with_top_bar_menu.fixed_properties:not(.auto_save_disabled) > .selected_connection_properties > .popup_close::before,
+  .taskflowchart.with_top_bar_menu.fixed_side_properties:not(.auto_save_disabled) > .selected_task_properties > .popup_close::before, 
+  .taskflowchart.with_top_bar_menu.fixed_side_properties:not(.auto_save_disabled) > .selected_connection_properties > .popup_close::before {
+	font: var(--fa-font-regular);
+	content:"\f0c7";
+	font-size:16px;
+	margin:0;
+	text-indent:0;
+}
+.taskflowchart:not(.fixed_properties):not(.fixed_side_properties):not(.auto_save_disabled) > .selected_task_properties > .popup_close:hover::after,
+  .taskflowchart:not(.fixed_properties):not(.fixed_side_properties):not(.auto_save_disabled) > .selected_connection_properties > .popup_close:hover::after,
+  .taskflowchart.with_top_bar_menu.fixed_properties:not(.auto_save_disabled) > .selected_task_properties > .popup_close:hover::after, 
+  .taskflowchart.with_top_bar_menu.fixed_properties:not(.auto_save_disabled) > .selected_connection_properties > .popup_close:hover::after,
+  .taskflowchart.with_top_bar_menu.fixed_side_properties:not(.auto_save_disabled) > .selected_task_properties > .popup_close:hover::after, 
+  .taskflowchart.with_top_bar_menu.fixed_side_properties:not(.auto_save_disabled) > .selected_connection_properties > .popup_close:hover::after {
+	content:"Save and Close Properties";
+	position:absolute;
+	right:0;
+	display:block;
+	margin-top:5px;
+	padding:3px 5px;
+	border:1px solid #fff;
+	background:#000;
+	color:#fff;
+	box-shadow:0 0 5px 2px rgb(0, 0, 0, .05);
+	white-space:nowrap;
+	font-family:var(--main-font-family);
+	font-size:8pt;
+}
+
+/* WORKFLOW - MESSAGE */
+body .workflow_message:not(:empty) {
+	position:fixed;
+	top:0;
+	left:0;
+	right:0;
+	bottom:0;
+	background:rgba(0, 0, 0, .5);
+	display:flex;
+	flex-direction:column;
+	justify-content:center;
+	align-items:center;
+	z-index:99999 !important;
+	overflow-y:auto;
+}
+body .workflow_message .status,
+  body .workflow_message .error {
+	width:auto !important;
+	min-width:200px;
+	max-width:80vw;
+	min-height:105px !important;
+	max-height:80vh !important;
+	margin:20px;
+	padding:0 15px 15px;
+	display:inline-block;
+	box-sizing:border-box;
+	overflow-x:hidden;
+	overflow-y:auto;
+	position:relative;
+	border:1px solid #83889E;
+	border-radius:3px;
+	background:#FFF !important;
+	color:#2C2D34;
+	font-size:13px;
+}
+body .workflow_message .status::before,
+  body .workflow_message .error::before {
+	display:block;
+	margin:0 -15px 15px;
+	padding:15px;
+	color:#FFF;
+	font-weight:bold;
+	text-align:left;
+}
+body .workflow_message .status::before {
+	content:"Info";
+	background:#198754;
+}
+body .workflow_message .error::before {
+	content:"Error";
+	background:#dc3545;
+}
+body .workflow_message .status span.close_message, 
+  body .workflow_message .error span.close_message {
+	width:20px;
+	height:auto;
+	margin-right:0;
+	display:inline-block;
+	position:absolute;
+	top:15px;
+	right:15px;
+	text-indent:0;
+	background:none;
+	color:#FFF;
+	font-size:20px;
+}
+body .workflow_message .status span.close_message::before, 
+  body .workflow_message .error span.close_message::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	/*content:"\f057";*/
+	content:"\f00d";
+	margin-right:20px;
+}
+
+/* MYFANCYPOPUP */
+.myfancypopup {
+	padding:15px;
+	border:0;
+	border-radius:5px;
+}
+.myfancypopup > .popup_close {
+	width:auto !important;
+	height:auto !important;
+	top:5px;
+	left:auto;
+	right:5px;
+	background:none;
+	font-size:var(--icon-font-size);
+	color:#333;
+}
+.myfancypopup.popup_without_popup_close > .popup_close {
+	display:none;
+}
+.myfancypopup.popup_with_left_popup_close > .popup_close {
+	left:5px;
+	right:auto;
+}
+.myfancypopup.popup_with_popup_close_button > .popup_close {
+	width:auto !important;
+	height:auto !important;
+	padding:7px 10px;
+	text-align:center;
+	font-family:inherit;
+	font-size:7pt;
+	box-sizing:border-box;
+	border-radius:5px;
+	background:var(--main-iframe-color);
+	color:var(--main-iframe-bg);
+}
+.myfancypopup.popup_with_popup_close_button.popup_with_popup_close_transparent > .popup_close,
+  .myfancypopup.popup_with_popup_close_button.popup_with_popup_close_transparent > .popup_close:hover {
+	opacity:0 !important;
+}
+.myfancypopup.popup_with_popup_close_button > .popup_close:hover {
+	opacity:.9;
+}
+.myfancypopup.popup_with_popup_close_button > .popup_close::before {
+	content:"Cancel";
+	width:auto;
+	line-height:inherit;
+	margin:0;
+	display:inline;
+	font:inherit;
+	text-indent:initial;
+	position:initial;
+}
+.myfancypopup > .popup_close::before {
+	width:15px;
+	display:inline-block;
+	text-rendering:auto;
+	-webkit-font-smoothing:antialiased;
+	font:var(--fa-font-solid);
+	/*content:"\f057";*/
+	content:"\f00d";
+	line-height:16px;
+	margin-top:1px;
+	text-indent:3px;
+}
+
+.myfancypopup.with_title,
+  .myfancypopup.with_iframe_title {
+	padding:0;
+	overflow:hidden;
+}
+.myfancypopup.with_title.with_scroll {
+	overflow:auto;
+	overflow:overlay;
+}
+.myfancypopup.with_title > .popup_close,
+  .myfancypopup.with_iframe_title > .popup_close {
+	top:17px !important;
+	right:20px !important;
+	color:var(--main-popup-header-color);
+	font-size:20px;
+}
+.myfancypopup.with_title.with_scroll > .popup_close {
+	
+}
+.myfancypopup.with_title.popup_with_left_popup_close > .popup_close,
+  .myfancypopup.with_iframe_title.popup_with_left_popup_close > .popup_close {
+	left:15px !important;
+	right:auto !important;
+}
+.myfancypopup.with_title.popup_with_popup_close_button > .popup_close,
+  .myfancypopup.with_iframe_title.popup_with_popup_close_button > .popup_close {
+	top:10px !important;
+	background:var(--main-popup-header-color);
+	color:var(--main-popup-header-bg);
+	font-size:7pt;
+}
+.myfancypopup.with_title.popup_with_popup_close_button:not(.popup_with_left_popup_close) > .popup_close,
+  .myfancypopup.with_iframe_title.popup_with_popup_close_button:not(.popup_with_left_popup_close) > .popup_close {
+	right:15px !important;
+}
+.myfancypopup.with_title.popup_with_popup_close_button.popup_with_left_popup_close > .popup_close,
+  .myfancypopup.with_iframe_title.popup_with_popup_close_button.popup_with_left_popup_close > .popup_close {
+	left:15px !important;
+	right:auto !important;
+}
+.myfancypopup.with_title > .title {
+	min-height:50px;
+	line-height:20px;
+	margin:0;
+	padding:15px;
+	background:var(--main-popup-header-bg);
+	color:var(--main-popup-header-color);
+	text-align:left;
+	font-size:10pt;
+	box-sizing:border-box;
+}
+.myfancypopup.with_title.with_scroll > .title {
+	position:sticky;
+	top:0;
+}
+.myfancypopup.with_title.popup_with_left_popup_close > .title {
+	padding-left:80px;
+}
